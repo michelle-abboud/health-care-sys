@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: 'Patients' }) %>
+<%- include('../partials/pagehead', {
+  heading: user.role === 'doctor' ? 'My patients' : 'Patients',
+  sub: user.role === 'doctor' ? 'Patients under your care. Use My patients to take on or release patients.' : 'All patient records.',
+  actions: can('patients', 'create') ? [{ href: '/patients/new', label: 'Add patient' }] : []
+}) %>
+
+<% if (patients.length === 0) { %>
+  <div class="panel empty">
+    <h2>No patients here yet</h2>
+    <% if (user.role === 'doctor') { %>
+      <p>Take on a registered patient, or add a new record.</p>
+      <a class="btn" href="/my-care">Find patients</a>
+    <% } else { %>
+      <p>Patients can register themselves, or you can add a record.</p>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="toolbar">
+    <label class="sr-only" for="q">Search patients</label>
+    <input type="search" id="q" placeholder="Search by name or gender" data-filter="#patients-table">
+    <span class="count-note" data-filter-count><%= patients.length %> shown</span>
+  </div>
+  <div class="table-wrap">
+    <table id="patients-table">
+      <thead><tr><th>Name</th><th class="num">Age</th><th>Gender</th><th>Doctors</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% patients.forEach(function (patient) { %>
+          <tr>
+            <td class="name"><a href="/patients/<%= patient._id %>"><%= patient.fname %> <%= patient.lname %></a></td>
+            <td class="num"><%= patient.age %></td>
+            <td><%= patient.gender %></td>
+            <td><%= patient.doctors && patient.doctors.length ? patient.doctors.map(function (d) { return 'Dr. ' + d.lname; }).join(', ') : 'None' %></td>
+            <td>
+              <div class="row-actions">
+                <a class="btn ghost sm" href="/patients/<%= patient._id %>">View</a>
+                <a class="btn ghost sm" href="/patients/<%= patient._id %>/edit">Edit</a>
+                <% if (can('patients', 'delete')) { %><a class="btn ghost danger sm" href="/patients/<%= patient._id %>/delete">Delete</a><% } %>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

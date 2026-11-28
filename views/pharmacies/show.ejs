@@ -1,0 +1,28 @@
+<% var actions = [{ href: '/pharmacies', label: 'All pharmacies', ghost: true }]; %>
+<% if (can('pharmacies', 'write')) { actions.push({ href: '/pharmacies/' + pharmacy._id + '/edit', label: 'Edit' }); } %>
+<% if (can('pharmacy-drug', 'manage')) { actions.push({ href: '/relationships/pharmacy-drug', label: 'Manage stock', ghost: true }); } %>
+<% if (can('pharmacies', 'delete')) { actions.push({ href: '/pharmacies/' + pharmacy._id + '/delete', label: 'Delete', ghost: true, danger: true }); } %>
+<%- include('../partials/header', { title: pharmacy.name }) %>
+<%- include('../partials/pagehead', { heading: pharmacy.name, sub: pharmacy.address, actions: actions }) %>
+
+<div class="split">
+  <section class="panel">
+    <h2>Contact</h2>
+    <dl class="detail">
+      <div><dt>Email</dt><dd><%= pharmacy.email %></dd></div>
+      <div><dt>Phone</dt><dd><%= pharmacy.phone %></dd></div>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>Drugs in stock</h2>
+    <% if (!pharmacy.drugs || pharmacy.drugs.length === 0) { %>
+      <p class="muted">No drugs in stock yet.</p>
+    <% } else { %>
+      <div class="chips">
+        <% pharmacy.drugs.forEach(function (drug) { %><span class="chip plain"><% if (can('drugs', 'read')) { %><a href="/drugs/<%= drug._id %>"><%= drug.name %></a><% } else { %><%= drug.name %><% } %></span><% }); %>
+      </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,39 @@
+<%# Sidebar navigation: each link only appears if the user's role may open it %>
+<% var isActive = function (prefix) { return currentPath === prefix || currentPath.indexOf(prefix + '/') === 0; }; %>
+<% var link = function (href, icon, label) { %>
+  <a class="nav-link" href="<%= href %>" <%- isActive(href) ? 'aria-current="page"' : '' %>><%- include('icon', { name: icon }) %><span><%= label %></span></a>
+<% }; %>
+
+<nav aria-label="Main">
+  <div class="nav-group">
+    <% if (user.role === 'admin' || user.role === 'doctor') { link('/dashboard', 'dashboard', 'Dashboard'); } %>
+    <% if (user.role === 'doctor') { link('/my-care', 'care', 'My patients'); } %>
+    <% if (user.role === 'patient') { link('/my-care', 'care', 'My care team'); } %>
+  </div>
+
+  <div class="nav-group">
+    <% if (user.role === 'admin' || user.role === 'doctor') { %><h3>People</h3><% } %>
+    <% if (can('doctors', 'read')) { link('/doctors', 'doctors', 'Doctors'); } %>
+    <% if (user.role === 'admin' || user.role === 'doctor') { link('/patients', 'patients', 'Patients'); } %>
+    <% if (user.role === 'patient' && user.patient) { link('/patients/' + user.patient, 'patients', 'My profile'); } %>
+    <% if (can('doctor-patient', 'manage')) { link('/relationships/doctor-patient', 'link', 'Doctor–patient links'); } %>
+  </div>
+
+  <% if (can('pharmacies', 'read')) { %>
+  <div class="nav-group">
+    <h3>Pharmacy</h3>
+    <% if (can('drugs', 'read')) { link('/drugs', 'drugs', 'Drugs'); } %>
+    <% if (can('companies', 'read')) { link('/companies', 'companies', 'Companies'); } %>
+    <% if (can('pharmacies', 'read')) { link('/pharmacies', 'pharmacies', 'Pharmacies'); } %>
+    <% if (can('company-drug', 'manage')) { link('/relationships/company-drug', 'link', 'Company–drug links'); } %>
+    <% if (can('pharmacy-drug', 'manage')) { link('/relationships/pharmacy-drug', 'link', 'Pharmacy stock'); } %>
+  </div>
+  <% } %>
+
+  <% if (can('users', 'manage')) { %>
+  <div class="nav-group">
+    <h3>Administration</h3>
+    <% link('/users', 'users', 'Accounts and roles'); %>
+  </div>
+  <% } %>
+</nav>

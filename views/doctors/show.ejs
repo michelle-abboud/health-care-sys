@@ -1,0 +1,43 @@
+<% var isMe = user.doctor && String(user.doctor) === String(doctor._id); %>
+<% var canSeePatients = user.role === 'admin' || isMe; %>
+<% var actions = [{ href: '/doctors', label: 'All doctors', ghost: true }]; %>
+<% if (user.role === 'admin' || isMe) { actions.push({ href: '/doctors/' + doctor._id + '/edit', label: 'Edit' }); } %>
+<% if (can('doctors', 'delete')) { actions.push({ href: '/doctors/' + doctor._id + '/delete', label: 'Delete', ghost: true, danger: true }); } %>
+<%- include('../partials/header', { title: 'Dr. ' + doctor.fname + ' ' + doctor.lname }) %>
+<%- include('../partials/pagehead', { heading: 'Dr. ' + doctor.fname + ' ' + doctor.lname, sub: doctor.specialty, actions: actions }) %>
+
+<div class="split">
+  <section class="panel">
+    <h2>Profile</h2>
+    <dl class="detail">
+      <div><dt>Specialty</dt><dd><%= doctor.specialty %></dd></div>
+      <div><dt>Experience</dt><dd><%= doctor.yearsOfExperience %> years</dd></div>
+      <div class="wide">
+        <dt>Supervisor</dt>
+        <dd>
+          <% if (doctor.supervisor) { %>
+            <a href="/doctors/<%= doctor.supervisor._id %>">Dr. <%= doctor.supervisor.fname %> <%= doctor.supervisor.lname %></a>
+          <% } else { %>None<% } %>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <% if (canSeePatients) { %>
+  <section class="panel">
+    <h2>Patients</h2>
+    <% if (!doctor.patients || doctor.patients.length === 0) { %>
+      <p class="muted">No patients yet.</p>
+    <% } else { %>
+      <div class="chips">
+        <% doctor.patients.forEach(function (patient) { %>
+          <span class="chip plain"><a href="/patients/<%= patient._id %>"><%= patient.fname %> <%= patient.lname %></a></span>
+        <% }); %>
+      </div>
+    <% } %>
+    <% if (isMe) { %><p><a href="/my-care">Manage my patients</a></p><% } %>
+  </section>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

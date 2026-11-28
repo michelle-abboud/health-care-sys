@@ -1,0 +1,47 @@
+<%- include('../partials/header', { title: 'Company–drug links' }) %>
+<%- include('../partials/pagehead', { heading: 'Company–drug links', sub: 'A company can make many drugs. A drug has at most one company, or none.' }) %>
+
+<section class="panel">
+  <h2>Assign, move or release a drug</h2>
+  <% if (drugs.length === 0) { %>
+    <p class="muted">There are no drugs yet. <a href="/drugs/new">Add a drug</a> first.</p>
+  <% } else { %>
+    <form class="inline-form" action="/relationships/company-drug" method="POST">
+      <label class="sr-only" for="drugId">Drug</label>
+      <select id="drugId" name="drugId" required>
+        <option value="">Choose a drug</option>
+        <% drugs.forEach(function (d) { %>
+          <option value="<%= d._id %>"><%= d.name %><%= d.company ? ' (now ' + d.company.name + ')' : ' (no company)' %></option>
+        <% }); %>
+      </select>
+      <label class="sr-only" for="companyId">Company</label>
+      <select id="companyId" name="companyId">
+        <option value="">No company</option>
+        <% companies.forEach(function (c) { %><option value="<%= c._id %>"><%= c.name %></option><% }); %>
+      </select>
+      <button type="submit" class="sm">Save</button>
+    </form>
+  <% } %>
+</section>
+
+<% companies.forEach(function (company) { %>
+  <section class="panel">
+    <h3><a href="/companies/<%= company._id %>"><%= company.name %></a></h3>
+    <% var list = byCompany[String(company._id)] || []; %>
+    <% if (list.length === 0) { %>
+      <p class="muted">No drugs.</p>
+    <% } else { %>
+      <div class="chips"><% list.forEach(function (d) { %><span class="chip plain"><a href="/drugs/<%= d._id %>"><%= d.name %></a></span><% }); %></div>
+    <% } %>
+  </section>
+<% }); %>
+
+<% var orphans = byCompany['none'] || []; %>
+<% if (orphans.length) { %>
+  <section class="panel">
+    <h3>Drugs without a company</h3>
+    <div class="chips"><% orphans.forEach(function (d) { %><span class="chip plain"><a href="/drugs/<%= d._id %>"><%= d.name %></a></span><% }); %></div>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Error ' + status }) %>
+
+<div class="err">
+  <div class="broken" aria-hidden="true"><i></i><i></i></div>
+  <h1><%= status === 404 ? 'We could not find that page' : status === 403 ? 'This page is not for your role' : status === 429 ? 'Slow down a moment' : 'Something went wrong' %></h1>
+  <p><%= message %></p>
+
+  <% if (errors && errors.length) { %>
+    <ul>
+      <% errors.forEach(function (e) { %><li><%= e %></li><% }); %>
+    </ul>
+  <% } %>
+
+  <div class="form-actions">
+    <a class="btn" href="/">Go to the dashboard</a>
+    <a class="btn ghost" href="javascript:history.back()">Go back</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+<%# usage: include('../partials/pagehead', { heading: 'Drugs', sub: 'optional text', actions: [{ href, label, ghost }] }) %>
+<div class="pagehead">
+  <div>
+    <h1><%= heading %></h1>
+    <% if (typeof sub !== 'undefined' && sub) { %><p><%= sub %></p><% } %>
+  </div>
+  <% if (typeof actions !== 'undefined' && actions && actions.length) { %>
+    <div class="actions">
+      <% actions.forEach(function (a) { %><a class="btn<%= a.ghost ? ' ghost' : '' %><%= a.danger ? ' danger' : '' %>" href="<%= a.href %>"><%= a.label %></a><% }); %>
+    </div>
+  <% } %>
+</div>

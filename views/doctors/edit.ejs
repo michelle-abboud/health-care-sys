@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Edit doctor' }) %>
+<%- include('../partials/pagehead', { heading: 'Edit Dr. ' + doctor.fname + ' ' + doctor.lname }) %>
+
+<% var currentSupervisor = doctor.supervisor ? String(doctor.supervisor._id || doctor.supervisor) : ''; %>
+<form class="form-card" action="/doctors/<%= doctor._id %>?_method=PUT" method="POST">
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'fname', label: 'First name', value: doctor.fname, required: true }) %>
+    <%- include('../partials/field', { name: 'lname', label: 'Last name', value: doctor.lname, required: true }) %>
+  </div>
+  <%- include('../partials/field', { name: 'specialty', label: 'Specialty', value: doctor.specialty, required: true }) %>
+  <%- include('../partials/field', { name: 'yearsOfExperience', label: 'Years of experience', type: 'number', min: 0, value: doctor.yearsOfExperience, required: true }) %>
+  <% if (user.role === 'admin') { %>
+    <div class="field">
+      <label for="supervisor">Supervisor (optional)</label>
+      <select id="supervisor" name="supervisor">
+        <option value="">No supervisor</option>
+        <% doctors.filter(function (d) { return String(d._id) !== String(doctor._id); }).forEach(function (d) { %>
+          <option value="<%= d._id %>" <%= String(d._id) === currentSupervisor ? 'selected' : '' %>>Dr. <%= d.fname %> <%= d.lname %></option>
+        <% }); %>
+      </select>
+    </div>
+  <% } %>
+  <div class="form-actions">
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="/doctors/<%= doctor._id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Add drug' }) %>
+<%- include('../partials/pagehead', { heading: 'Add drug' }) %>
+
+<form class="form-card" action="/drugs" method="POST">
+  <%- include('../partials/field', { name: 'name', label: 'Name', required: true }) %>
+  <%- include('../partials/field', { name: 'description', label: 'Description', type: 'textarea', required: true }) %>
+  <%- include('../partials/field', { name: 'price', label: 'Price (USD)', type: 'number', min: 0, step: '0.01', required: true }) %>
+  <%- include('../partials/company-select', { current: typeof preselect !== 'undefined' ? preselect : '' }) %>
+  <div class="form-actions">
+    <button type="submit">Add drug</button>
+    <a class="btn ghost" href="/drugs">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

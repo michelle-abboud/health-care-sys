@@ -1,0 +1,12 @@
+<%# usage: include('../partials/company-select', { current: '<company id or empty>' }) — needs "companies" %>
+<% var _cur = typeof current !== 'undefined' ? current : ''; %>
+<div class="field">
+  <label for="company">Company<%= user.role === 'pharmacist' ? '' : ' (optional)' %></label>
+  <select id="company" name="company" <%= user.role === 'pharmacist' ? 'required' : '' %>>
+    <option value=""><%= user.role === 'pharmacist' ? 'Choose a company' : 'No company' %></option>
+    <% companies.forEach(function (company) { %>
+      <option value="<%= company._id %>" <%= String(company._id) === _cur ? 'selected' : '' %>><%= company.name %></option>
+    <% }); %>
+  </select>
+  <span class="hint"><%= user.role === 'pharmacist' ? 'Only companies added by an admin are listed.' : 'You can leave this empty and assign a company later.' %></span>
+</div>

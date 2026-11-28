@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Delete drug' }) %>
+<%- include('../partials/pagehead', { heading: 'Delete drug' }) %>
+
+<div class="form-card">
+  <p>Delete <strong><%= drug.name %></strong>? It is also removed from every pharmacy that stocks it. This cannot be undone.</p>
+  <form action="/drugs/<%= drug._id %>?_method=DELETE" method="POST" class="form-actions">
+    <button type="submit" class="danger">Yes, delete drug</button>
+    <a class="btn ghost" href="/drugs/<%= drug._id %>">Keep drug</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

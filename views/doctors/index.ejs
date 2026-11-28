@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title: 'Doctors' }) %>
+<%- include('../partials/pagehead', {
+  heading: 'Doctors',
+  sub: 'Everyone who treats patients here, with their specialty and supervisor.',
+  actions: can('doctors', 'create') ? [{ href: '/doctors/new', label: 'Add doctor' }] : []
+}) %>
+
+<% if (doctors.length === 0) { %>
+  <div class="panel empty">
+    <h2>No doctors yet</h2>
+    <p>Doctors you add will show up here.</p>
+    <% if (can('doctors', 'create')) { %><a class="btn" href="/doctors/new">Add the first doctor</a><% } %>
+  </div>
+<% } else { %>
+  <div class="toolbar">
+    <label class="sr-only" for="q">Search doctors</label>
+    <input type="search" id="q" placeholder="Search by name or specialty" data-filter="#doctors-table">
+    <span class="count-note" data-filter-count><%= doctors.length %> shown</span>
+  </div>
+  <div class="table-wrap">
+    <table id="doctors-table">
+      <thead><tr><th>Name</th><th>Specialty</th><th class="num">Experience</th><th>Supervisor</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% doctors.forEach(function (doctor) { %>
+          <% var isMe = user.doctor && String(user.doctor) === String(doctor._id); %>
+          <tr>
+            <td class="name"><a href="/doctors/<%= doctor._id %>">Dr. <%= doctor.fname %> <%= doctor.lname %></a><%- isMe ? ' <span class="cap doctor">you</span>' : '' %></td>
+            <td><%= doctor.specialty %></td>
+            <td class="num"><%= doctor.yearsOfExperience %> yrs</td>
+            <td><%= doctor.supervisor ? 'Dr. ' + doctor.supervisor.fname + ' ' + doctor.supervisor.lname : 'None' %></td>
+            <td>
+              <div class="row-actions">
+                <a class="btn ghost sm" href="/doctors/<%= doctor._id %>">View</a>
+                <% if (user.role === 'admin' || isMe) { %><a class="btn ghost sm" href="/doctors/<%= doctor._id %>/edit">Edit</a><% } %>
+                <% if (can('doctors', 'delete')) { %><a class="btn ghost danger sm" href="/doctors/<%= doctor._id %>/delete">Delete</a><% } %>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,46 @@
+<%# Page shell. Logged-in pages get the sidebar; pass { bare: true } for the login/register screens. %>
+<% var isBare = typeof bare !== 'undefined' && bare; %>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' && title ? title + ' | ' : '' %>Healthcare System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+<% if (isBare) { %>
+  <%# login / register draw their own full-page layout %>
+<% } else if (typeof user !== 'undefined' && user) { %>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/dashboard"><span class="capsule-logo"></span><span>Healthcare<br>System</span></a>
+      <%- include('navbar') %>
+      <p class="sidebar-foot">Signed in as <%= user.role %></p>
+    </aside>
+    <div class="main-col">
+      <header class="topbar">
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true"><%= user.name.trim().charAt(0).toUpperCase() %></span>
+          <div class="who"><strong><%= user.name %></strong><span class="cap <%= user.role %>"><%= user.role %></span></div>
+          <form action="/logout" method="POST" class="inline"><button type="submit" class="ghost sm">Log out</button></form>
+        </div>
+      </header>
+      <main class="content">
+        <% if (typeof flash !== 'undefined' && flash) { %>
+          <div class="flash <%= flash.type %>" role="status"><span><%= flash.text %></span><button type="button" aria-label="Dismiss message">&times;</button></div>
+        <% } %>
+<% } else { %>
+  <div class="bare-top"><a class="brand" href="/login"><span class="capsule-logo"></span><span>Healthcare System</span></a></div>
+  <main class="content">
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="flash <%= flash.type %>" role="status"><span><%= flash.text %></span><button type="button" aria-label="Dismiss message">&times;</button></div>
+    <% } %>
+<% } %>

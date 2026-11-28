@@ -1,0 +1,32 @@
+<% var actions = [{ href: '/drugs', label: 'All drugs', ghost: true }]; %>
+<% if (can('drugs', 'write')) { actions.push({ href: '/drugs/' + drug._id + '/edit', label: 'Edit' }); } %>
+<% if (can('drugs', 'delete')) { actions.push({ href: '/drugs/' + drug._id + '/delete', label: 'Delete', ghost: true, danger: true }); } %>
+<%- include('../partials/header', { title: drug.name }) %>
+<%- include('../partials/pagehead', { heading: 'Drug details', actions: actions }) %>
+
+<%# the drug page is laid out like a prescription label %>
+<article class="rx">
+  <p class="maker">
+    <% if (drug.company) { %>Made by <% if (can('companies', 'read')) { %><a href="/companies/<%= drug.company._id %>"><%= drug.company.name %></a><% } else { %><%= drug.company.name %><% } %><% } else { %>No company assigned<% } %>
+  </p>
+  <h2><%= drug.name %></h2>
+  <span class="price">$<%= Number(drug.price).toFixed(2) %></span>
+  <div class="directions">
+    <p><%= drug.description %></p>
+  </div>
+</article>
+
+<section class="panel" style="max-width: 720px;">
+  <h2>Available at</h2>
+  <% if (!drug.pharmacies || drug.pharmacies.length === 0) { %>
+    <p class="muted">Not stocked by any pharmacy yet.</p>
+  <% } else { %>
+    <div class="chips">
+      <% drug.pharmacies.forEach(function (pharmacy) { %>
+        <span class="chip plain"><a href="/pharmacies/<%= pharmacy._id %>"><%= pharmacy.name %></a></span>
+      <% }); %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

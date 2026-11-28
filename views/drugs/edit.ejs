@@ -1,0 +1,16 @@
+<% var currentCompany = drug.company ? String(drug.company._id || drug.company) : ''; %>
+<%- include('../partials/header', { title: 'Edit drug' }) %>
+<%- include('../partials/pagehead', { heading: 'Edit ' + drug.name }) %>
+
+<form class="form-card" action="/drugs/<%= drug._id %>?_method=PUT" method="POST">
+  <%- include('../partials/field', { name: 'name', label: 'Name', value: drug.name, required: true }) %>
+  <%- include('../partials/field', { name: 'description', label: 'Description', type: 'textarea', value: drug.description, required: true }) %>
+  <%- include('../partials/field', { name: 'price', label: 'Price (USD)', type: 'number', min: 0, step: '0.01', value: drug.price, required: true }) %>
+  <%- include('../partials/company-select', { current: currentCompany }) %>
+  <div class="form-actions">
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="/drugs/<%= drug._id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

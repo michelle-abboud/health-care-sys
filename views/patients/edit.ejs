@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Edit patient' }) %>
+<%- include('../partials/pagehead', { heading: 'Edit ' + patient.fname + ' ' + patient.lname }) %>
+
+<form class="form-card" action="/patients/<%= patient._id %>?_method=PUT" method="POST">
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'fname', label: 'First name', value: patient.fname, required: true }) %>
+    <%- include('../partials/field', { name: 'lname', label: 'Last name', value: patient.lname, required: true }) %>
+  </div>
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'age', label: 'Age', type: 'number', min: 0, max: 130, value: patient.age, required: true }) %>
+    <%- include('../partials/gender-select', { current: patient.gender }) %>
+  </div>
+  <%- include('../partials/field', { name: 'medicalHistory', label: 'Medical history', type: 'textarea', value: patient.medicalHistory, hint: 'Allergies, past conditions, current treatment.' }) %>
+  <div class="form-actions">
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="/patients/<%= patient._id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,71 @@
+<% var isDoctor = mode === 'doctor'; %>
+<%- include('../partials/header', { title: title }) %>
+<%- include('../partials/pagehead', {
+  heading: title,
+  sub: isDoctor
+    ? 'Take on patients or release them. Either side can end a doctor–patient relationship at any time.'
+    : 'Your doctors. An admin assigns them to you.'
+}) %>
+
+<% if (!me) { %>
+  <div class="panel empty">
+    <h2>No <%= isDoctor ? 'doctor' : 'patient' %> record is linked to your account</h2>
+    <p>Ask an admin to set up your profile.</p>
+  </div>
+<% } else { %>
+<div class="split">
+  <section class="panel">
+    <h2><%= isDoctor ? 'Your patients' : 'Your doctors' %></h2>
+    <% if (mine.length === 0) { %>
+      <p class="muted"><%= isDoctor ? 'You have no patients yet.' : 'You have no doctor yet. An admin will assign one to you.' %></p>
+    <% } else { %>
+      <ul class="list-plain">
+        <% mine.forEach(function (item) { %>
+          <li>
+            <span>
+              <% if (isDoctor) { %>
+                <a href="/patients/<%= item._id %>"><strong><%= item.fname %> <%= item.lname %></strong></a> <small><%= item.age %> years</small>
+              <% } else { %>
+                <strong>Dr. <%= item.fname %> <%= item.lname %></strong> <small><%= item.specialty %></small>
+              <% } %>
+            </span>
+            <span class="row-actions">
+              <% if (isDoctor) { %><a class="btn ghost sm" href="/patients/<%= item._id %>/edit">Edit</a><% } %>
+              <% if (isDoctor) { %><form action="/relationships/doctor-patient?_method=DELETE" method="POST" class="inline"
+                    onsubmit="return confirm('End this doctor–patient relationship?');">
+                <% if (isDoctor) { %><input type="hidden" name="patientId" value="<%= item._id %>"><% } else { %><input type="hidden" name="doctorId" value="<%= item._id %>"><% } %>
+                <button type="submit" class="ghost danger sm">End relationship</button>
+              </form><% } %>
+            </span>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+
+  <% if (isDoctor) { %>
+  <section class="panel">
+    <h2>Take on a patient</h2>
+    <% if (others.length === 0) { %>
+      <p class="muted"><%= isDoctor ? 'Every registered patient is already yours.' : 'You are already linked with every doctor.' %></p>
+    <% } else { %>
+      <form class="inline-form" action="/relationships/doctor-patient" method="POST">
+        <label class="sr-only" for="other"><%= isDoctor ? 'Patient' : 'Doctor' %></label>
+        <select id="other" name="<%= isDoctor ? 'patientId' : 'doctorId' %>" required>
+          <option value="">Choose <%= isDoctor ? 'a patient' : 'a doctor' %></option>
+          <% others.forEach(function (o) { %>
+            <option value="<%= o._id %>"><%= isDoctor ? o.fname + ' ' + o.lname + ' (' + o.age + ')' : 'Dr. ' + o.fname + ' ' + o.lname + ', ' + o.specialty %></option>
+          <% }); %>
+        </select>
+        <button type="submit" class="sm"><%= isDoctor ? 'Take on patient' : 'Add doctor' %></button>
+      </form>
+    <% } %>
+    <p class="muted" style="margin-top: 0.75rem;">
+      <%= isDoctor ? 'Patients you do not treat show only their name and age until you take them on.' : 'Doctors you add can see and edit your record.' %>
+    </p>
+  </section>
+  <% } %>
+</div>
+<% } %>
+
+<%- include('../partials/footer') %>

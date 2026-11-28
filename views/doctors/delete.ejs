@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Delete doctor' }) %>
+<%- include('../partials/pagehead', { heading: 'Delete doctor' }) %>
+
+<div class="form-card">
+  <p>Delete <strong>Dr. <%= doctor.fname %> <%= doctor.lname %></strong>? Their patient links are removed and doctors they supervised will have no supervisor. This cannot be undone.</p>
+  <form action="/doctors/<%= doctor._id %>?_method=DELETE" method="POST" class="form-actions">
+    <button type="submit" class="danger">Yes, delete doctor</button>
+    <a class="btn ghost" href="/doctors/<%= doctor._id %>">Keep doctor</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

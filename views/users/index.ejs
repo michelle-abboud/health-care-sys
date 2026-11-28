@@ -1,0 +1,69 @@
+<%- include('../partials/header', { title: 'Accounts and roles' }) %>
+<%- include('../partials/pagehead', { heading: 'Accounts and roles', sub: 'Create accounts, switch roles and switch accounts on or off. Doctor and patient accounts get their own record automatically.' }) %>
+
+<div class="split">
+  <section class="panel">
+    <h2>Create account</h2>
+    <form action="/users" method="POST">
+      <%- include('../partials/field', { name: 'name', label: 'Full name', required: true }) %>
+      <%- include('../partials/field', { name: 'email', label: 'Email', type: 'email', required: true }) %>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+        <span class="hint">8+ characters with upper and lower case letters, a number and a special character.</span>
+      </div>
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role" required data-role-toggle>
+          <% roles.forEach(function (r) { %><option value="<%= r %>" <%= r === 'patient' ? 'selected' : '' %>><%= r %></option><% }); %>
+        </select>
+      </div>
+      <div data-for="doctor" hidden>
+        <%- include('../partials/field', { name: 'specialty', label: 'Specialty', hint: 'Can be completed later by the doctor.' }) %>
+        <%- include('../partials/field', { name: 'yearsOfExperience', label: 'Years of experience', type: 'number', min: 0 }) %>
+      </div>
+      <div data-for="patient" class="field-row">
+        <%- include('../partials/field', { name: 'age', label: 'Age', type: 'number', min: 0, max: 130 }) %>
+        <%- include('../partials/field', { name: 'gender', label: 'Gender' }) %>
+      </div>
+      <button type="submit">Create account</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Roles</h2>
+    <ul class="list-plain">
+      <li><span class="cap admin">admin</span><small>Everything, including this page</small></li>
+      <li><span class="cap doctor">doctor</span><small>Own profile and own patients</small></li>
+      <li><span class="cap pharmacist">pharmacist</span><small>Drugs, companies and pharmacy stock</small></li>
+      <li><span class="cap patient">patient</span><small>Own record and own care team</small></li>
+    </ul>
+  </section>
+</div>
+
+<h2 style="margin: 0.5rem 0 0.9rem;">All accounts</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th></thead>
+    <tbody>
+      <% users.forEach(function (u) { %>
+        <% var isSelf = String(u._id) === String(user._id); %>
+        <tr>
+          <td class="name"><%= u.name %><%- isSelf ? ' <span class="cap">you</span>' : '' %></td>
+          <td><%= u.email %></td>
+          <td>
+            <form action="/users/<%= u._id %>/role?_method=PUT" method="POST" class="inline-form">
+              <label class="sr-only" for="role-<%= u._id %>">Role of <%= u.name %></label>
+              <select id="role-<%= u._id %>" name="role" class="auto">
+                <% roles.forEach(function (r) { %><option value="<%= r %>" <%= r === u.role ? 'selected' : '' %>><%= r %></option><% }); %>
+              </select>
+              <button type="submit" class="ghost sm">Switch</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

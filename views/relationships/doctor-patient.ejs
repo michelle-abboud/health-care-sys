@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Doctor–patient links' }) %>
+<%- include('../partials/pagehead', { heading: 'Doctor–patient links', sub: 'A doctor can have many patients and a patient can have many doctors. Doctors and patients can also end the link themselves from My care.' }) %>
+
+<% if (doctors.length === 0) { %>
+  <div class="panel empty"><h2>No doctors yet</h2><p>Add a doctor first.</p><a class="btn" href="/doctors/new">Add doctor</a></div>
+<% } %>
+
+<% doctors.forEach(function (doctor) { %>
+  <section class="panel">
+    <h3><a href="/doctors/<%= doctor._id %>">Dr. <%= doctor.fname %> <%= doctor.lname %></a> <small><%= doctor.specialty %></small></h3>
+
+    <% if (!doctor.patients || doctor.patients.length === 0) { %>
+      <p class="muted">No patients assigned.</p>
+    <% } else { %>
+      <div class="chips">
+        <% doctor.patients.forEach(function (patient) { %>
+          <span class="chip"><a href="/patients/<%= patient._id %>"><%= patient.fname %> <%= patient.lname %></a>
+            <form action="/relationships/doctor-patient?_method=DELETE" method="POST">
+              <input type="hidden" name="doctorId" value="<%= doctor._id %>">
+              <input type="hidden" name="patientId" value="<%= patient._id %>">
+              <button type="submit" aria-label="Remove <%= patient.fname %> <%= patient.lname %> from Dr. <%= doctor.lname %>">Remove</button>
+            </form>
+          </span>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <% var assigned = (doctor.patients || []).map(function (p) { return String(p._id); }); %>
+    <% var available = patients.filter(function (p) { return assigned.indexOf(String(p._id)) === -1; }); %>
+    <% if (available.length) { %>
+      <form class="inline-form" action="/relationships/doctor-patient" method="POST">
+        <input type="hidden" name="doctorId" value="<%= doctor._id %>">
+        <label class="sr-only" for="patient-<%= doctor._id %>">Patient to assign to Dr. <%= doctor.lname %></label>
+        <select id="patient-<%= doctor._id %>" name="patientId" required>
+          <option value="">Choose a patient</option>
+          <% available.forEach(function (p) { %><option value="<%= p._id %>"><%= p.fname %> <%= p.lname %></option><% }); %>
+        </select>
+        <button type="submit" class="sm">Assign patient</button>
+      </form>
+    <% } %>
+  </section>
+<% }); %>
+
+<%- include('../partials/footer') %>

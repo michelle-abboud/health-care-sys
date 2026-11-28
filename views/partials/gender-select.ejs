@@ -1,0 +1,10 @@
+<%# usage: include('../partials/gender-select', { current: patient.gender }) %>
+<% var _cur = typeof current !== 'undefined' ? current : ''; var _opts = ['Female', 'Male', 'Other']; %>
+<div class="field">
+  <label for="gender">Gender</label>
+  <select id="gender" name="gender" required>
+    <option value="">Select</option>
+    <% _opts.forEach(function (g) { %><option value="<%= g %>" <%= g === _cur ? 'selected' : '' %>><%= g %></option><% }); %>
+    <% if (_cur && _opts.indexOf(_cur) === -1) { %><option value="<%= _cur %>" selected><%= _cur %></option><% } %>
+  </select>
+</div>

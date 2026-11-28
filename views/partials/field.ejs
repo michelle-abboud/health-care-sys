@@ -1,0 +1,15 @@
+<%# usage: include('../partials/field', { name, label, type, value, required, hint, rows, min, max, step }) %>
+<% var _type = typeof type !== 'undefined' && type ? type : 'text'; %>
+<div class="field">
+  <label for="<%= name %>"><%= label %><%= typeof required !== 'undefined' && required ? '' : ' (optional)' %></label>
+  <% if (_type === 'textarea') { %>
+    <textarea id="<%= name %>" name="<%= name %>" rows="<%= typeof rows !== 'undefined' ? rows : 4 %>" <%= typeof required !== 'undefined' && required ? 'required' : '' %>><%= typeof value !== 'undefined' && value != null ? value : '' %></textarea>
+  <% } else { %>
+    <input type="<%= _type %>" id="<%= name %>" name="<%= name %>" value="<%= typeof value !== 'undefined' && value != null ? value : '' %>"
+      <%= typeof required !== 'undefined' && required ? 'required' : '' %>
+      <% if (typeof min !== 'undefined') { %>min="<%= min %>"<% } %>
+      <% if (typeof max !== 'undefined') { %>max="<%= max %>"<% } %>
+      <% if (typeof step !== 'undefined') { %>step="<%= step %>"<% } %>>
+  <% } %>
+  <% if (typeof hint !== 'undefined' && hint) { %><span class="hint"><%= hint %></span><% } %>
+</div>

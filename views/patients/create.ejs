@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Add patient' }) %>
+<%- include('../partials/pagehead', { heading: 'Add patient', sub: user.role === 'doctor' ? 'The new patient is added to your patients automatically.' : '' }) %>
+
+<form class="form-card" action="/patients" method="POST">
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'fname', label: 'First name', required: true }) %>
+    <%- include('../partials/field', { name: 'lname', label: 'Last name', required: true }) %>
+  </div>
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'age', label: 'Age', type: 'number', min: 0, max: 130, required: true }) %>
+    <%- include('../partials/gender-select', { current: '' }) %>
+  </div>
+  <%- include('../partials/field', { name: 'medicalHistory', label: 'Medical history', type: 'textarea', hint: 'Allergies, past conditions, current treatment.' }) %>
+  <div class="form-actions">
+    <button type="submit">Add patient</button>
+    <a class="btn ghost" href="/patients">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

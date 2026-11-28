@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Pharmacy stock' }) %>
+<%- include('../partials/pagehead', { heading: 'Pharmacy stock', sub: 'A pharmacy can stock many drugs and a drug can be stocked by many pharmacies. Changes apply to both sides.' }) %>
+
+<% if (pharmacies.length === 0) { %>
+  <div class="panel empty"><h2>No pharmacies yet</h2><p>Add a pharmacy first.</p><a class="btn" href="/pharmacies/new">Add pharmacy</a></div>
+<% } %>
+
+<% pharmacies.forEach(function (pharmacy) { %>
+  <section class="panel">
+    <h3><a href="/pharmacies/<%= pharmacy._id %>"><%= pharmacy.name %></a></h3>
+
+    <% if (!pharmacy.drugs || pharmacy.drugs.length === 0) { %>
+      <p class="muted">Nothing in stock.</p>
+    <% } else { %>
+      <div class="chips">
+        <% pharmacy.drugs.forEach(function (drug) { %>
+          <span class="chip"><a href="/drugs/<%= drug._id %>"><%= drug.name %></a>
+            <form action="/relationships/pharmacy-drug?_method=DELETE" method="POST">
+              <input type="hidden" name="pharmacyId" value="<%= pharmacy._id %>">
+              <input type="hidden" name="drugId" value="<%= drug._id %>">
+              <button type="submit" aria-label="Remove <%= drug.name %> from <%= pharmacy.name %>">Remove</button>
+            </form>
+          </span>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <% var stocked = (pharmacy.drugs || []).map(function (d) { return String(d._id); }); %>
+    <% var available = drugs.filter(function (d) { return stocked.indexOf(String(d._id)) === -1; }); %>
+    <% if (available.length) { %>
+      <form class="inline-form" action="/relationships/pharmacy-drug" method="POST">
+        <input type="hidden" name="pharmacyId" value="<%= pharmacy._id %>">
+        <label class="sr-only" for="drug-<%= pharmacy._id %>">Drug to add to <%= pharmacy.name %></label>
+        <select id="drug-<%= pharmacy._id %>" name="drugId" required>
+          <option value="">Choose a drug</option>
+          <% available.forEach(function (d) { %><option value="<%= d._id %>"><%= d.name %></option><% }); %>
+        </select>
+        <button type="submit" class="sm">Add to stock</button>
+      </form>
+    <% } %>
+  </section>
+<% }); %>
+
+<%- include('../partials/footer') %>

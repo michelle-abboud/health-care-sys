@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: 'Companies' }) %>
+<%- include('../partials/pagehead', {
+  heading: 'Companies',
+  sub: 'Drug manufacturers and how to reach them.',
+  actions: can('companies', 'create') ? [{ href: '/companies/new', label: 'Add company' }] : []
+}) %>
+
+<% if (companies.length === 0) { %>
+  <div class="panel empty">
+    <h2>No companies yet</h2>
+    <p>Add the companies that make your drugs.</p>
+    <% if (can('companies', 'create')) { %><a class="btn" href="/companies/new">Add the first company</a><% } %>
+  </div>
+<% } else { %>
+  <div class="toolbar">
+    <label class="sr-only" for="q">Search companies</label>
+    <input type="search" id="q" placeholder="Search by name or address" data-filter="#companies-table">
+    <span class="count-note" data-filter-count><%= companies.length %> shown</span>
+  </div>
+  <div class="table-wrap">
+    <table id="companies-table">
+      <thead><tr><th>Company</th><th>Address</th><th>Contact</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% companies.forEach(function (company) { %>
+          <tr>
+            <td class="name"><a href="/companies/<%= company._id %>"><%= company.name %></a></td>
+            <td><%= company.address %></td>
+            <td><%= company.emails[0] %></td>
+            <td>
+              <div class="row-actions">
+                <a class="btn ghost sm" href="/companies/<%= company._id %>">View</a>
+                <% if (can('companies', 'write')) { %><a class="btn ghost sm" href="/companies/<%= company._id %>/edit">Edit</a><% } %>
+                <% if (can('companies', 'delete')) { %><a class="btn ghost danger sm" href="/companies/<%= company._id %>/delete">Delete</a><% } %>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Delete company' }) %>
+<%- include('../partials/pagehead', { heading: 'Delete company' }) %>
+
+<div class="form-card">
+  <p>Delete <strong><%= company.name %></strong>? A company that still has drugs cannot be deleted. This cannot be undone.</p>
+  <form action="/companies/<%= company._id %>?_method=DELETE" method="POST" class="form-actions">
+    <button type="submit" class="danger">Yes, delete company</button>
+    <a class="btn ghost" href="/companies/<%= company._id %>">Keep company</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

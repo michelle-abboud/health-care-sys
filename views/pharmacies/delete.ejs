@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Delete pharmacy' }) %>
+<%- include('../partials/pagehead', { heading: 'Delete pharmacy' }) %>
+
+<div class="form-card">
+  <p>Delete <strong><%= pharmacy.name %></strong>? Drugs are not deleted, only their link to this pharmacy. This cannot be undone.</p>
+  <form action="/pharmacies/<%= pharmacy._id %>?_method=DELETE" method="POST" class="form-actions">
+    <button type="submit" class="danger">Yes, delete pharmacy</button>
+    <a class="btn ghost" href="/pharmacies/<%= pharmacy._id %>">Keep pharmacy</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

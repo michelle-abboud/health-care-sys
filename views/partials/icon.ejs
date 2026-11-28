@@ -1,0 +1,13 @@
+<%# usage: include('icon', { name: 'drugs' }) %>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <% if (name === 'dashboard') { %><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+  <% } else if (name === 'doctors') { %><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
+  <% } else if (name === 'patients') { %><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+  <% } else if (name === 'drugs') { %><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 6.2l5 7.2" transform="rotate(0 12 12)"/>
+  <% } else if (name === 'companies') { %><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/>
+  <% } else if (name === 'pharmacies') { %><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18"/><path d="M12 13v4M10 15h4"/>
+  <% } else if (name === 'care') { %><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>
+  <% } else if (name === 'link') { %><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M10.5 12h3"/>
+  <% } else if (name === 'users') { %><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.5 2.3 3.5 5.2"/>
+  <% } %>
+</svg>

@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Drugs' }) %>
+<%- include('../partials/pagehead', {
+  heading: 'Drugs',
+  sub: 'The drug catalogue, with the company that makes each one.',
+  actions: can('drugs', 'create') ? [{ href: '/drugs/new', label: 'Add drug' }] : []
+}) %>
+
+<% if (drugs.length === 0) { %>
+  <div class="panel empty">
+    <h2>No drugs yet</h2>
+    <p>Add a drug to start building the catalogue.</p>
+    <% if (can('drugs', 'create')) { %><a class="btn" href="/drugs/new">Add the first drug</a><% } %>
+  </div>
+<% } else { %>
+  <div class="toolbar">
+    <label class="sr-only" for="q">Search drugs</label>
+    <input type="search" id="q" placeholder="Search by drug or company" data-filter="#drugs-table">
+    <span class="count-note" data-filter-count><%= drugs.length %> shown</span>
+  </div>
+  <div class="table-wrap">
+    <table id="drugs-table">
+      <thead><tr><th>Drug</th><th class="num">Price</th><th>Company</th><th>Stocked in</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% drugs.forEach(function (drug) { %>
+          <tr>
+            <td class="name"><a href="/drugs/<%= drug._id %>"><%= drug.name %></a></td>
+            <td class="num">$<%= Number(drug.price).toFixed(2) %></td>
+            <td><%= drug.company ? drug.company.name : 'No company' %></td>
+            <td><%= drug.pharmacies ? drug.pharmacies.length : 0 %> pharmacies</td>
+            <td>
+              <div class="row-actions">
+                <a class="btn ghost sm" href="/drugs/<%= drug._id %>">View</a>
+                <% if (can('drugs', 'write')) { %><a class="btn ghost sm" href="/drugs/<%= drug._id %>/edit">Edit</a><% } %>
+                <% if (can('drugs', 'delete')) { %><a class="btn ghost danger sm" href="/drugs/<%= drug._id %>/delete">Delete</a><% } %>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

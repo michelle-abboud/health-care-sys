@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title: 'Edit pharmacy' }) %>
+<%- include('../partials/pagehead', { heading: 'Edit ' + pharmacy.name }) %>
+
+<form class="form-card" action="/pharmacies/<%= pharmacy._id %>?_method=PUT" method="POST">
+  <%- include('../partials/field', { name: 'name', label: 'Name', value: pharmacy.name, required: true }) %>
+  <%- include('../partials/field', { name: 'address', label: 'Address', value: pharmacy.address, required: true }) %>
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'email', label: 'Email', type: 'email', value: pharmacy.email, required: true }) %>
+    <%- include('../partials/field', { name: 'phone', label: 'Phone', value: pharmacy.phone, required: true }) %>
+  </div>
+  <div class="form-actions">
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="/pharmacies/<%= pharmacy._id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

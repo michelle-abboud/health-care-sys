@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Add doctor' }) %>
+<%- include('../partials/pagehead', { heading: 'Add doctor', sub: 'Creates the doctor and their login account together.' }) %>
+
+<form class="form-card" action="/doctors" method="POST">
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'fname', label: 'First name', required: true }) %>
+    <%- include('../partials/field', { name: 'lname', label: 'Last name', required: true }) %>
+  </div>
+  <%- include('../partials/field', { name: 'specialty', label: 'Specialty', required: true }) %>
+  <%- include('../partials/field', { name: 'yearsOfExperience', label: 'Years of experience', type: 'number', min: 0, required: true }) %>
+  <div class="field-row">
+    <%- include('../partials/field', { name: 'email', label: 'Login email', type: 'email', required: true }) %>
+    <%- include('../partials/field', { name: 'password', label: 'Temporary password', type: 'password', required: true, hint: '8+ characters, upper and lower case, a number and a special character.' }) %>
+  </div>
+  <div class="field">
+    <label for="supervisor">Supervisor (optional)</label>
+    <select id="supervisor" name="supervisor">
+      <option value="">No supervisor</option>
+      <% doctors.forEach(function (d) { %>
+        <option value="<%= d._id %>">Dr. <%= d.fname %> <%= d.lname %></option>
+      <% }); %>
+    </select>
+  </div>
+  <div class="form-actions">
+    <button type="submit">Add doctor</button>
+    <a class="btn ghost" href="/doctors">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

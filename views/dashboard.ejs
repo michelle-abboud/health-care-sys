@@ -1,0 +1,59 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+<% var greetings = { admin: 'You can see and change everything.', doctor: 'Your patients and the pharmacy catalogue.', pharmacist: 'Drugs, companies and what each pharmacy stocks.', patient: 'Your care team and the pharmacy catalogue.' }; %>
+<section class="hello">
+  <h1>Hello, <%= user.name.split(' ')[0] %></h1>
+  <p><%= greetings[user.role] %></p>
+</section>
+
+<% notices.forEach(function (n) { %>
+  <div class="notice"><span><%= n.text %></span><a class="btn sm" href="<%= n.href %>"><%= n.action %></a></div>
+<% }); %>
+
+<% if (pharmacy) { %>
+  <div class="stats">
+    <a class="stat" href="/relationships/pharmacy-drug"><strong><%= pharmacy.unstocked %></strong>drugs not in any pharmacy</a>
+    <a class="stat" href="/relationships/company-drug"><strong><%= pharmacy.noCompany %></strong>drugs without a company</a>
+    <% if (accounts !== null) { %><a class="stat" href="/users"><strong><%= accounts %></strong>accounts</a><% } %>
+  </div>
+<% } %>
+
+<h2 class="cabinet-title">The cabinet</h2>
+<div class="cabinet">
+  <% drawers.forEach(function (d) { %>
+    <a class="drawer" href="/<%= d.key %>" data-tone="<%= d.tone %>">
+      <div class="drawer-label"><strong><%= d.label %></strong><span><%= d.count %></span></div>
+      <ul>
+        <% if (d.latest.length === 0) { %><li class="none">Nothing here yet</li><% } %>
+        <% d.latest.forEach(function (n) { %><li><%= n %></li><% }); %>
+      </ul>
+    </a>
+  <% }); %>
+</div>
+
+<% if (careList.length || user.role === 'doctor' || user.role === 'patient') { %>
+<section class="panel">
+  <h2><%= user.role === 'doctor' ? 'Your patients' : 'Your care team' %></h2>
+  <% if (careList.length === 0) { %>
+    <p class="muted"><%= user.role === 'doctor' ? 'No patients yet.' : 'No doctor yet.' %> <a href="/my-care"><%= user.role === 'doctor' ? 'Take on a patient' : 'Add a doctor' %></a></p>
+  <% } else { %>
+    <ul class="list-plain">
+      <% careList.forEach(function (c) { %><li><a href="<%= c.href %>"><strong><%= c.name %></strong></a><small><%= c.meta %></small></li><% }); %>
+    </ul>
+    <p style="margin-top: 0.75rem;"><a href="/my-care">Manage</a></p>
+  <% } %>
+</section>
+<% } %>
+
+<% if (activity.length) { %>
+<section class="panel">
+  <h2>Recent activity</h2>
+  <ul class="timeline">
+    <% activity.forEach(function (a) { %>
+      <li><span><strong><%= a.action.toLowerCase().replace(/_/g, ' ') %></strong> <%= a.entity.toLowerCase() %></span><span class="when"><%= timeAgo(a.at) %></span></li>
+    <% }); %>
+  </ul>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

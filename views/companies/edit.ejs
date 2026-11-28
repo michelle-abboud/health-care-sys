@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Edit company' }) %>
+<%- include('../partials/pagehead', { heading: 'Edit ' + company.name }) %>
+
+<form class="form-card" action="/companies/<%= company._id %>?_method=PUT" method="POST">
+  <%- include('../partials/field', { name: 'name', label: 'Name', value: company.name, required: true }) %>
+  <%- include('../partials/field', { name: 'address', label: 'Address', value: company.address, required: true }) %>
+  <%- include('../partials/field', { name: 'emails', label: 'Emails', value: company.emails.join(', '), required: true, hint: 'Separate several addresses with commas.' }) %>
+  <%- include('../partials/field', { name: 'phones', label: 'Phones', value: company.phones.join(', '), required: true, hint: 'Separate several numbers with commas.' }) %>
+  <div class="form-actions">
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="/companies/<%= company._id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>
