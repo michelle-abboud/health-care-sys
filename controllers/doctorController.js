@@ -54,7 +54,7 @@ const create = async (req, res, next) => {
     try {
       await user.save();
     } catch (err) {
-      await Doctor.findByIdAndDelete(doctor._id); // no half-created doctors
+      await Doctor.findByIdAndDelete(doctor._id); 
       throw err;
     }
     await logAudit('Doctor', doctor._id, 'CREATE', { email: cleanEmail, role: 'doctor' });
