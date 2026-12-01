@@ -1,5 +1,0 @@
-Michelle Abboud 2022501087
-Mona Zibara 202500317
-github repository :[https://github.com/michelle-abboud/health-care-sys](https://github.com/michelle-abboud/health-care-sys)
-The MongoDB Atlas database connection string URI : mongodb+srv://michelle_mona:tCSRaD0EU8PgzaSh@monzo.pqa7azb.mongodb.net/healthcare?retryWrites=true&w=majority
-The live Render deployment URL:https://health-care-sys.onrender.com/login?utm_source=chatgpt.com
